@@ -1,12 +1,27 @@
 @if (result(); as r) {
   <main class="page">
     <header class="head">
-      <h1>Результат расчёта ФИО</h1>
+      <a class="brand" routerLink="/" aria-label="num.elle Namescope">
+        <img class="brand__mark" src="brand/numelle-mark.png" alt="" width="24" height="24" />
+        <span class="brand__wordmark">num.elle</span>
+        <span class="brand__product">[Namescope]</span>
+      </a>
+      <h1>Результат расчёта</h1>
       <p class="fio">{{ r.displayFio }}</p>
       <div class="actions">
         <a routerLink="/" class="btn-outline">Изменить ФИО</a>
-        <button type="button" class="btn-outline" (click)="downloadPdf()">Скачать PDF</button>
+        <button
+          type="button"
+          class="btn-outline"
+          [disabled]="exportBusy()"
+          (click)="downloadPdf()"
+        >
+          {{ exportBusy() ? 'Формируем PDF…' : 'Скачать PDF' }}
+        </button>
       </div>
+      @if (exportError()) {
+        <p class="export-error" role="alert">{{ exportError() }}</p>
+      }
     </header>
 
     <section class="stack">

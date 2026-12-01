@@ -12,8 +12,9 @@
 
 .card__title {
   margin: 0;
+  font-family: var(--font-display);
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text);
 }
 
@@ -35,8 +36,9 @@
 }
 
 .arcana-result__number {
+  font-family: var(--font-display);
   font-size: clamp(1.75rem, 5vw, 2.25rem);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.08em;
   color: var(--color-gold-dark);
 }

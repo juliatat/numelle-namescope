@@ -35,7 +35,6 @@ export function resolveNumberPair(a: number, b: number, index: number): Resolved
     a,
     b,
     displayKey: formatPairDisplay(a, b),
-    normalizedKey: normalizePair(a, b),
     title: text.title,
     description: text.description,
     index,

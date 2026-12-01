@@ -2,7 +2,6 @@ export interface ResolvedNumberPair {
   readonly a: number;
   readonly b: number;
   readonly displayKey: string;
-  readonly normalizedKey: string;
   readonly title: string;
   readonly description: string;
   readonly index: number;
@@ -21,10 +20,6 @@ export type FioTransitionId = 'name-surname' | 'name-patronymic' | 'surname-patr
 export interface TransitionPairSection {
   readonly id: FioTransitionId;
   readonly label: string;
-  readonly fromPart: string;
-  readonly toPart: string;
-  readonly fromDigit: number;
-  readonly toDigit: number;
   readonly pair: ResolvedNumberPair;
 }
 

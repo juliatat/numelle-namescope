@@ -87,22 +87,9 @@
 
 .transition-label {
   margin: 0;
-  padding: 0.75rem 0.85rem 0;
+  padding: 0.75rem 0.85rem 0.15rem;
   font-weight: 600;
   font-size: 0.95rem;
-}
-
-.transition-edge {
-  margin: 0.35rem 0 0;
-  padding: 0 0.85rem 0.65rem;
-  font-size: 0.85rem;
-  color: var(--color-text-soft);
-  line-height: 1.45;
-
-  strong {
-    font-variant-numeric: tabular-nums;
-    color: var(--color-gold-dark);
-  }
 }
 
 .pair-item__toggle {

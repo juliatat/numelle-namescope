@@ -63,43 +63,31 @@ export class FioPairAnalysisService {
 
     const nameSurname = generateTransitionPair(nameSeq, surnameSeq);
     if (nameSurname) {
-      const [fromDigit, toDigit] = nameSurname;
+      const [a, b] = nameSurname;
       transitions.push({
         id: 'name-surname',
         label: 'Имя → Фамилия',
-        fromPart: 'Имя',
-        toPart: 'Фамилия',
-        fromDigit,
-        toDigit,
-        pair: resolveNumberPair(fromDigit, toDigit, 0),
+        pair: resolveNumberPair(a, b, 0),
       });
     }
 
     const namePatronymic = generateTransitionPair(nameSeq, patronymicSeq);
     if (namePatronymic) {
-      const [fromDigit, toDigit] = namePatronymic;
+      const [a, b] = namePatronymic;
       transitions.push({
         id: 'name-patronymic',
         label: 'Имя → Отчество',
-        fromPart: 'Имя',
-        toPart: 'Отчество',
-        fromDigit,
-        toDigit,
-        pair: resolveNumberPair(fromDigit, toDigit, 0),
+        pair: resolveNumberPair(a, b, 0),
       });
     }
 
     const surnamePatronymic = generateTransitionPair(surnameSeq, patronymicSeq);
     if (surnamePatronymic) {
-      const [fromDigit, toDigit] = surnamePatronymic;
+      const [a, b] = surnamePatronymic;
       transitions.push({
         id: 'surname-patronymic',
         label: 'Фамилия → Отчество',
-        fromPart: 'Фамилия',
-        toPart: 'Отчество',
-        fromDigit,
-        toDigit,
-        pair: resolveNumberPair(fromDigit, toDigit, 0),
+        pair: resolveNumberPair(a, b, 0),
       });
     }
 

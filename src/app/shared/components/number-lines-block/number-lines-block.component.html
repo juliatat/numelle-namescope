@@ -50,15 +50,10 @@
     @if (analysis().transitions.length === 0) {
       <p class="lines__empty">Нет доступных переходов между частями ФИО.</p>
     } @else {
-      <ul class="pair-list pair-list--transitions">
+      <ul class="pair-list">
         @for (t of analysis().transitions; track t.id) {
           <li class="pair-item pair-item--transition">
             <p class="transition-label">{{ t.label }}</p>
-            <p class="transition-edge">
-              Последняя цифра {{ t.fromPart }}: <strong>{{ t.fromDigit }}</strong>
-              · Первая цифра {{ t.toPart }}: <strong>{{ t.toDigit }}</strong>
-              · Комбинация: <strong>{{ t.pair.displayKey }}</strong>
-            </p>
             @let tKey = transitionKey(t);
             <button
               type="button"
