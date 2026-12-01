@@ -1,0 +1,30 @@
+@if (result(); as r) {
+  <main class="page">
+    <header class="head">
+      <h1>Результат расчёта ФИО</h1>
+      <p class="fio">{{ r.displayFio }}</p>
+      <div class="actions">
+        <a routerLink="/" class="btn-outline">Изменить ФИО</a>
+        <button type="button" class="btn-outline" (click)="downloadPdf()">Скачать PDF</button>
+      </div>
+    </header>
+
+    <section class="stack">
+      <app-arcana-field-card title="Аркан фамилии" [field]="r.surname" position="surname" />
+      <app-arcana-field-card title="Аркан имени" [field]="r.name" position="name" />
+      @if (r.patronymic) {
+        <app-arcana-field-card title="Аркан отчества" [field]="r.patronymic" position="patronymic" />
+      }
+      <app-arcana-field-card
+        title="Итоговый Аркан ФИО"
+        [field]="r.total"
+        position="total"
+        [highlight]="true"
+      />
+    </section>
+
+    @if (numberLines(); as lines) {
+      <app-number-lines-block [analysis]="lines" />
+    }
+  </main>
+}

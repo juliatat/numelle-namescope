@@ -1,1 +1,40 @@
-/* You can add global styles to this file, and also import other style files */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-milk: #f8f5f0;
+  --color-beige: #efe8de;
+  --color-surface: #faf7f2;
+  --color-border: #e4ddd2;
+  --color-muted: #8a8278;
+  --color-text: #2c2a28;
+  --color-text-soft: #4a4744;
+  --color-graphite: #1f1e1d;
+  --color-gold: #c4a574;
+  --color-gold-dark: #9a7b4f;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: linear-gradient(180deg, var(--color-milk) 0%, var(--color-beige) 100%);
+  color: var(--color-text);
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+}

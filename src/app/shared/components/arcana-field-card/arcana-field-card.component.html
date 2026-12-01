@@ -1,0 +1,22 @@
+<article class="card" [class.card--highlight]="highlight()">
+  <header class="card__head">
+    <h2 class="card__title">{{ title() }}</h2>
+    <p class="card__source">{{ field().raw }}</p>
+  </header>
+
+  @if (position() !== 'total') {
+    <app-letter-sequence [letters]="field().letters" />
+  }
+
+  @if (arcana(); as a) {
+    <div class="arcana-result" [attr.aria-label]="'Аркан ' + a.number">
+      <span class="arcana-result__number">{{ a.roman }}</span>
+      <span class="arcana-result__sep">—</span>
+      <span class="arcana-result__title">{{ a.title }}</span>
+    </div>
+  }
+
+  @if (interpretation()) {
+    <p class="interp">{{ interpretation() }}</p>
+  }
+</article>

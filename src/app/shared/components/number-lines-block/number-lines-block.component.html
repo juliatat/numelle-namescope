@@ -1,0 +1,81 @@
+<section class="lines" aria-labelledby="lines-title">
+  <header class="lines__head">
+    <h2 id="lines-title" class="lines__title">Линии и комбинации чисел</h2>
+    <p class="lines__subtitle">
+      Анализ сочетаний соседних чисел внутри ФИО и на переходах между его частями
+    </p>
+  </header>
+
+  @for (
+    section of [analysis().surname, analysis().name, analysis().patronymic];
+    track section?.sectionTitle
+  ) {
+    @if (section) {
+      <div class="lines__section">
+        <h3 class="lines__section-title">{{ section.sectionTitle }}</h3>
+        <p class="lines__source">{{ section.raw }}</p>
+        @if (section.sequence.length) {
+          <p class="lines__seq">Числовая последовательность: {{ sequenceLine(section.sequence) }}</p>
+        }
+        @if (section.pairs.length === 0) {
+          <p class="lines__empty">Недостаточно цифр для формирования комбинаций.</p>
+        } @else {
+          <ul class="pair-list">
+            @for (pair of section.pairs; track $index) {
+              <li class="pair-item">
+                @let key = pairKey(pair, section.partTitle);
+                <button
+                  type="button"
+                  class="pair-item__toggle"
+                  [attr.aria-expanded]="isExpanded(key)"
+                  (click)="toggle(key)"
+                >
+                  <span class="pair-item__digits">{{ pair.displayKey }}</span>
+                  <span class="pair-item__name">{{ pair.title }}</span>
+                  <span class="pair-item__chevron">{{ isExpanded(key) ? '−' : '+' }}</span>
+                </button>
+                @if (isExpanded(key)) {
+                  <p class="pair-item__text">{{ pair.description }}</p>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
+  }
+
+  <div class="lines__section lines__section--transitions">
+    <h3 class="lines__section-title">Переходные комбинации</h3>
+    @if (analysis().transitions.length === 0) {
+      <p class="lines__empty">Нет доступных переходов между частями ФИО.</p>
+    } @else {
+      <ul class="pair-list pair-list--transitions">
+        @for (t of analysis().transitions; track t.id) {
+          <li class="pair-item pair-item--transition">
+            <p class="transition-label">{{ t.label }}</p>
+            <p class="transition-edge">
+              Последняя цифра {{ t.fromPart }}: <strong>{{ t.fromDigit }}</strong>
+              · Первая цифра {{ t.toPart }}: <strong>{{ t.toDigit }}</strong>
+              · Комбинация: <strong>{{ t.pair.displayKey }}</strong>
+            </p>
+            @let tKey = transitionKey(t);
+            <button
+              type="button"
+              class="pair-item__toggle"
+              [attr.aria-expanded]="isExpanded(tKey)"
+              (click)="toggle(tKey)"
+            >
+              <span class="pair-item__digits">{{ t.pair.displayKey }}</span>
+              <span class="pair-item__name">{{ t.pair.title }}</span>
+              <span class="pair-item__chevron">{{ isExpanded(tKey) ? '−' : '+' }}</span>
+            </button>
+            @if (isExpanded(tKey)) {
+              <p class="pair-item__text">{{ t.pair.description }}</p>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</section>

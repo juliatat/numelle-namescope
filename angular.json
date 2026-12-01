@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "fio-tarot-numerology": {
+    "numelle-namescope": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -53,6 +53,23 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "pages": {
+              "baseHref": "/numelle-namescope/",
+              "outputPath": "dist/numelle-namescope",
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
             }
           },
           "defaultConfiguration": "production"
@@ -61,10 +78,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "fio-tarot-numerology:build:production"
+              "buildTarget": "numelle-namescope:build:production"
             },
             "development": {
-              "buildTarget": "fio-tarot-numerology:build:development"
+              "buildTarget": "numelle-namescope:build:development"
             }
           },
           "defaultConfiguration": "development"

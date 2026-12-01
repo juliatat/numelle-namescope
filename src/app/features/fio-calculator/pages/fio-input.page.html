@@ -1,0 +1,45 @@
+<main class="page">
+  <header class="hero">
+    <h1>Numelle Namescope</h1>
+    <p class="subtitle">Нумерология ФИО · 22 Старших Аркана</p>
+    <p class="lede">
+      Каждая буква имеет числовое значение. На основе суммы значений рассчитываются Арканы имени, фамилии,
+      отчества и полного ФИО.
+    </p>
+  </header>
+
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+  <label class="field">
+    <span>Фамилия</span>
+    <input type="text" formControlName="surname" autocomplete="family-name" />
+  </label>
+
+  <label class="field">
+    <span>Имя</span>
+    <input type="text" formControlName="name" autocomplete="given-name" />
+  </label>
+
+  <label class="field">
+    <span>Отчество <em class="optional">(необязательно)</em></span>
+    <input type="text" formControlName="patronymic" autocomplete="additional-name" />
+  </label>
+
+  <fieldset class="alphabet">
+    <legend>Алфавит</legend>
+    <label class="radio">
+      <input type="radio" formControlName="alphabet" value="ru" (change)="onAlphabetChange()" />
+      Русский
+    </label>
+    <label class="radio">
+      <input type="radio" formControlName="alphabet" value="en" (change)="onAlphabetChange()" />
+      English
+    </label>
+  </fieldset>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <button type="submit" class="btn-primary">Рассчитать</button>
+  </form>
+</main>
