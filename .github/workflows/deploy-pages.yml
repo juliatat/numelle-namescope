@@ -23,6 +23,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - run: corepack enable && corepack prepare npm@11.6.2 --activate
       - run: npm ci
       - run: npm run build:pages
       - run: cp dist/numelle-namescope/browser/index.html dist/numelle-namescope/browser/404.html
