@@ -41,9 +41,7 @@
     "@types/pdfmake": "^0.3.5",
     "jsdom": "^27.1.0",
     "typescript": "~5.9.2",
-    "vitest": "^4.0.8"
-  },
-  "optionalDependencies": {
+    "vitest": "^4.0.8",
     "@emnapi/core": "1.11.3",
     "@emnapi/runtime": "1.11.3"
   }
